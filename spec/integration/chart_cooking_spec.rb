@@ -22,8 +22,8 @@ RSpec.describe "Chart cooking" do
     post = Fabricate(:post, raw: "[chart type=\"bar\" title=\"R&D <x>\"]\n| a & <b>\n[/chart]")
 
     expect(post.cooked).to include("| a &amp; &lt;b&gt;")
-    # the sanitizer re-escapes only quotes; what matters is the value cannot end the attribute
-    expect(post.cooked).to include('data-title="R&amp;D <x>"')
+    # the sanitizer escapes < and > in attributes; what matters is the value cannot end the attribute
+    expect(post.cooked).to include('data-title="R&amp;D &lt;x&gt;"')
   end
 
   it "falls back to a supported type" do
